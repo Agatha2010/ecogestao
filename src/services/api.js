@@ -1,5 +1,4 @@
-const API_URL = 'http://localhost:3001/api';
-
+const API_URL = 'https://ecogestao.onrender.com/api';
 // Função para pegar o nome do usuário logado
 function getHeaders() {
   const user = JSON.parse(localStorage.getItem('usuario_logado'));

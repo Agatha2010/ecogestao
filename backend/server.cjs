@@ -7,7 +7,15 @@ require("dotenv").config();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://ecogestao-cyan.vercel.app',
+    'https://ecogestao-git-main-ec-o.vercel.app',
+    'https://ecogestao-qx9pdbryu-ec-o.vercel.app',
+    'http://localhost:5173' // para você testar localmente também
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 // ==================================================
