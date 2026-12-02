@@ -812,3 +812,128 @@ body.dark-mode .panel-header select {
   color: #f1f5f9 !important;
   border-color: #3a3a44 !important;
 }
+  .sidebar {
+    position: fixed;
+    left: -260px; /* Esconde para fora da tela */
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    width: 250px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+  }
+
+  /* Classe que o botão vai ativar para mostrar a sidebar */
+  .sidebar.aberta {
+    left: 0;
+  }
+
+  /* 2. Conteúdo principal ocupa 100% da tela */
+  .main-content {
+    padding: 15px; /* Menos espaçamento */
+    width: 100%;
+  }
+
+  /* 3. Cabeçalho (Header) ajustado */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .page-header-user {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* 4. Grid de cards em 1 coluna */
+  .cards-grid, .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 5. Tabelas com rolagem horizontal */
+  .table-container {
+    overflow-x: auto;
+  }
+  
+  table {
+    min-width: 600px; /* Força a tabela a ser larga e rolar */
+  }
+
+  /* 6. Formulários em 1 coluna */
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 7. Botões e filtros empilhados */
+  .filtros-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filtro-input, .filtro-select {
+    width: 100%;
+  }
+
+  /* 8. Ajuste nos Gráficos */
+  .panel {
+    padding: 15px;
+  }
+  canvas {
+    max-width: 100% !important;
+  }
+
+
+/* Botão Hambúrguer (só aparece no celular) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--verde-escuro);
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Fundo escuro quando o menu abre */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+.sidebar-overlay.ativo {
+  display: block;
+}
+/* Botão Hambúrguer (escondido no desktop) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--verde-escuro);
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Overlay escuro */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+.sidebar-overlay.ativo {
+  display: block;
+}

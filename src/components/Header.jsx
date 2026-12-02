@@ -2,13 +2,21 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Icon from './Icon';
 import { useAuth } from '../contexts/AuthContext';
-import { useTheme } from '../contexts/ThemeContext'; // <-- NOVO
+import { useTheme } from '../contexts/ThemeContext';
 
 export default function Header({ titulo, subtitulo }) {
   const { usuarioAtual, fazerLogout } = useAuth();
-  const { darkMode, toggleDarkMode } = useTheme(); // <-- NOVO
+  const { darkMode, toggleDarkMode } = useTheme(); // <-- Corrigido: pegando do ThemeContext
   const [menuAberto, setMenuAberto] = useState(false);
   const navigate = useNavigate();
+
+  // Função para abrir/fechar a sidebar no celular
+  const toggleSidebar = () => {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    if (sidebar) sidebar.classList.toggle('aberta');
+    if (overlay) overlay.classList.toggle('ativo');
+  };
 
   const handleLogout = () => {
     fazerLogout();
@@ -17,24 +25,28 @@ export default function Header({ titulo, subtitulo }) {
 
   return (
     <div className="page-header">
-      <div className="page-header-titles">
-        <h1>{titulo}</h1>
-        {subtitulo && <p className="subtitulo">{subtitulo}</p>}
+      
+      {/* LADO ESQUERDO: BOTÃO HAMBÚRGUER + TÍTULO */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <button className="menu-toggle" onClick={toggleSidebar} title="Abrir menu">
+          ☰
+        </button>
+        
+        <div className="page-header-titles">
+          <h1>{titulo}</h1>
+          {subtitulo && <p className="subtitulo">{subtitulo}</p>}
+        </div>
       </div>
 
+      {/* LADO DIREITO: MODO ESCURO + USUÁRIO */}
       <div className="page-header-user" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '15px' }}>
         
         {/* BOTÃO DE MODO ESCURO */}
         <button
           onClick={toggleDarkMode}
           style={{
-            background: 'transparent',
-            border: 'none',
-            fontSize: '1.3rem',
-            cursor: 'pointer',
-            padding: '5px',
-            display: 'flex',
-            alignItems: 'center'
+            background: 'transparent', border: 'none', fontSize: '1.3rem',
+            cursor: 'pointer', padding: '5px', display: 'flex', alignItems: 'center'
           }}
           title={darkMode ? 'Modo Claro' : 'Modo Escuro'}
         >
@@ -46,6 +58,7 @@ export default function Header({ titulo, subtitulo }) {
           <div className="cargo">{usuarioAtual?.cargo || '-'}</div>
         </div>
 
+        {/* AVATAR */}
         <button
           onClick={() => setMenuAberto(!menuAberto)}
           className="user-avatar"
@@ -58,6 +71,7 @@ export default function Header({ titulo, subtitulo }) {
           )}
         </button>
 
+        {/* DROPDOWN DO USUÁRIO */}
         {menuAberto && (
           <div className="user-dropdown">
             <div style={{ padding: '10px', borderBottom: '1px solid #e2e8f0', marginBottom: '5px' }}>

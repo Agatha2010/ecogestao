@@ -47,6 +47,13 @@ export default function App() {
           <RotaProtegida>
             <div className="app-layout">
               <Sidebar />
+              <Sidebar />
+              <div className="sidebar-overlay" onClick={() => {
+                const sidebar = document.querySelector('.sidebar');
+                const overlay = document.querySelector('.sidebar-overlay');
+                if (sidebar) sidebar.classList.remove('aberta');
+                if (overlay) overlay.classList.remove('ativo');
+              }}></div>
               <main className="main-content">
                 <Routes>
                   <Route path="/logs" element={<Logs />} />

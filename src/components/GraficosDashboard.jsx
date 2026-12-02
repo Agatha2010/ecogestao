@@ -8,6 +8,9 @@ import {
 import { Doughnut, Bar, Line } from 'react-chartjs-2';
 import { api } from '../services/api';
 
+// URL do backend na nuvem
+const API_URL = 'https://ecogestao.onrender.com/api';
+
 ChartJS.register(
   ArcElement, Tooltip, Legend,
   CategoryScale, LinearScale, BarElement,
@@ -22,18 +25,24 @@ export default function GraficosDashboard() {
     vencimentos: []
   });
   
-  // Filtro do gráfico de linha (3, 6 ou 9 meses)
   const [periodoGrafico, setPeriodoGrafico] = useState(6);
 
   useEffect(() => {
     async function carregar() {
       try {
         const [licencas, financeiro, vencimentos] = await Promise.all([
-          api.licencas.listar(),
-          api.financeiro.listar(),
-          fetch('http://localhost:3001/api/vencimentos?dias=365').then(r => r.json()) // busca até 1 ano
+          api.licencas.listar().catch(() => []),
+          api.financeiro.listar().catch(() => []),
+          fetch(`${API_URL}/vencimentos?dias=365`)
+            .then(r => r.ok ? r.json() : [])
+            .catch(() => [])
         ]);
-        setDados({ licencas, financeiro, vencimentos });
+        
+        setDados({ 
+          licencas: Array.isArray(licencas) ? licencas : [],
+          financeiro: Array.isArray(financeiro) ? financeiro : [],
+          vencimentos: Array.isArray(vencimentos) ? vencimentos : []
+        });
       } catch (e) {
         console.error(e);
       } finally {
@@ -117,7 +126,7 @@ export default function GraficosDashboard() {
     }
   };
 
-  // ============ GRÁFICO 3: LINHA (VENCIMENTOS DINÂMICOS) ============
+  // ============ GRÁFICO 3: LINHA ============
   const meses = [];
   const contagens = [];
   const hoje = new Date();
