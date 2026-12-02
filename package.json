@@ -7,7 +7,7 @@
     "dev": "vite",
     "backend": "cd backend && node server.cjs",
     "start": "concurrently \"npm run backend\" \"npm run dev\"",
-    "build": "vite build",
+    "build": "chmod +x node_modules/.bin/vite && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
