@@ -112,7 +112,7 @@ export default function Login() {
           
           <div style={{ marginBottom: '40px' }}>
             <h2 style={{ fontSize: '1.8rem', color: '#1a202c', fontWeight: 700, marginBottom: '8px' }}>
-              Bem-vindo de volta! 👋
+              Bem-vindo de volta! 
             </h2>
             <p style={{ color: '#718096', fontSize: '0.95rem' }}>
               Faça login para acessar o painel de gestão.
@@ -165,7 +165,7 @@ export default function Login() {
               />
             </div>
 
-            <div style={{ marginBottom: '25px' }}>
+             <div style={{ marginBottom: '25px' }}>
               <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.85rem', fontWeight: 600, color: '#4a5568' }}>
                 Senha
               </label>
@@ -191,12 +191,16 @@ export default function Login() {
                   style={{
                     position: 'absolute', right: '12px', top: '50%',
                     transform: 'translateY(-50%)', background: 'none',
-                    border: 'none', cursor: 'pointer', fontSize: '1.1rem',
-                    color: '#94a3b8', padding: '5px'
+                    border: 'none', cursor: 'pointer', padding: '5px',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center'
                   }}
                   title={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
                 >
-                  {mostrarSenha ? '🙈' : '👁️'}
+                  <img 
+                    src={mostrarSenha ? '/icons/eye-off.svg' : '/icons/eye.svg'} 
+                    alt={mostrarSenha ? 'Ocultar' : 'Mostrar'}
+                    style={{ width: '20px', height: '20px' }}
+                  />
                 </button>
               </div>
             </div>
@@ -218,7 +222,7 @@ export default function Login() {
           </form>
 
           <div style={{ marginTop: '30px', textAlign: 'center', fontSize: '0.8rem', color: '#94a3b8' }}>
-            <p>🔒 Ambiente seguro • Dados criptografados</p>
+            <p>Ambiente seguro • Dados criptografados</p>
           </div>
 
         </div>
