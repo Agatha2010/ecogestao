@@ -16,19 +16,13 @@ import Configuracoes from './pages/Configuracoes';
 import Usuarios from './pages/Usuarios';
 import Perfil from './pages/Perfil';
 import Login from './pages/Login';
-import './styles/global.css';
 import Logs from './pages/Logs';
-
+import './styles/global.css';
 
 function RotaProtegida({ children }) {
   const { usuarioAtual, loading } = useAuth();
-
   if (loading) return <div style={{ display: 'flex', height: '100vh', alignItems: 'center', justifyContent: 'center' }}>Carregando...</div>;
-
-  if (!usuarioAtual) {
-    return <Navigate to="/login" replace />;
-  }
-
+  if (!usuarioAtual) return <Navigate to="/login" replace />;
   return children;
 }
 
@@ -38,21 +32,14 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={
-          usuarioAtual ? <Navigate to="/" replace /> : <Login />
-        } />
-
-        {/* Rotas protegidas */}
+        <Route path="/login" element={usuarioAtual ? <Navigate to="/" replace /> : <Login />} />
         <Route path="/*" element={
           <RotaProtegida>
             <div className="app-layout">
-              <Sidebar />
-              <Sidebar />
+              <Sidebar /> {/* <-- APENAS UM */}
               <div className="sidebar-overlay" onClick={() => {
-                const sidebar = document.querySelector('.sidebar');
-                const overlay = document.querySelector('.sidebar-overlay');
-                if (sidebar) sidebar.classList.remove('aberta');
-                if (overlay) overlay.classList.remove('ativo');
+                document.querySelector('.sidebar')?.classList.remove('aberta');
+                document.querySelector('.sidebar-overlay')?.classList.remove('ativo');
               }}></div>
               <main className="main-content">
                 <Routes>

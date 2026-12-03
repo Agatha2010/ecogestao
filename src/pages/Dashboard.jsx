@@ -6,6 +6,8 @@ import Icon from '../components/Icon';
 import GraficosDashboard from '../components/GraficosDashboard';
 import { useAuth } from '../contexts/AuthContext';
 
+const API_URL = 'https://ecogestao.onrender.com/api'; // <-- URL DO RENDER
+
 export default function Dashboard() {
   const navigate = useNavigate();
   const { usuarioAtual } = useAuth();
@@ -24,7 +26,7 @@ export default function Dashboard() {
         api.clientes.listar(),
         api.licencas.listar(),
         api.protocolos.listar(),
-        isAdmin ? fetch('http://localhost:3001/api/vencimentos?dias=30').then(r => r.json()) : Promise.resolve([])
+        isAdmin ? fetch(`${API_URL}/vencimentos?dias=30`).then(r => r.json()).catch(() => []) : Promise.resolve([])
       ]);
 
       setStats({
@@ -47,7 +49,7 @@ export default function Dashboard() {
     setEnviando(true);
     setMensagem('');
     try {
-      const res = await fetch('http://localhost:3001/api/enviar-alertas', { method: 'POST' });
+      const res = await fetch(`${API_URL}/enviar-alertas`, { method: 'POST' });
       const data = await res.json();
       setMensagem(data.mensagem);
       setTimeout(() => setMensagem(''), 8000);
@@ -110,7 +112,6 @@ export default function Dashboard() {
         )}
       </div>
 
-      {/* GRÁFICOS */}
       {isAdmin && <GraficosDashboard />}
 
       <div className="dashboard-grid" style={!isAdmin ? { gridTemplateColumns: '1fr' } : {}}>
